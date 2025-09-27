@@ -1,0 +1,117 @@
+案例1：将uboot命令行提示符修改为自己喜欢的提示符
+上位机实施步骤：
+	cd /opt/uboot
+	vim include/configs/x6818.h +142
+	将：#define CONFIG_SYS_PROMPT   "tarena# "
+	修改为自己喜欢的提示符
+	保存退出  	
+	make  //如果之前没有make distclean和make x6818_config
+		  //先执行这两部然后再make
+
+    	ls
+       	ubootpak.bin //编译成果
+	cp ubootpak.bin /tftpboot 
+	
+	采用网络烧写:
+	重启下位机,进入uboot命令行执行：
+	print  //查看serverip是否是192.168.1.8,查看ipaddr是否在1网段
+	ping 192.168.1.8	
+    tftp 0x48000000 ubootpak.bin
+    update_mmc 2 2ndboot 0x48000000 0x200 0x78000
+	reset
+	
+案例2：在uboot中添加LED灯的开灯支持,上电灯全亮
+上位机实施步骤：
+cd /opt/uboot
+vim board/s5p6818/x6818/board.c +190
+在board_early_init_f函数中添加：
+led_init(); //LED灯的初始化
+led_on(); //开灯
+
+并且在board.c文件的最开头添加：
+#include "led.h" //函数声明
+保存退出
+
+//将ARM裸板程序的led.h和led.c拷贝过来
+cp led.h /opt/uboot/board/s5p6818/x6818/
+cp led.c /opt/uboot/board/s5p6818/x6818/
+
+//修改Makefile添加对led.c的编译支持
+vim board/s5p6818/x6818/Makefile
+添加：obj-y += led.o
+保存退出
+make -j2/-j4/-j8
+
+采用网络烧写:
+	上位机执行:
+	cp /opt/uboot/ubootpak.bin  /tftpboot
+    重启下位机,进入uboot命令行执行：
+	print  //查看serverip是否是192.168.1.8,查看ipaddr是否在1网段
+	ping 192.168.1.8	
+    tftp 0x48000000 ubootpak.bin
+    update_mmc 2 2ndboot 0x48000000 0x200 0x78000
+	reset
+
+案例3：按照案例2添加蜂鸣器
+       上电之后让蜂鸣器响一声,通知用户系统开机了
+思路：
+beep_init //初始化
+beep_on //响
+mdelay(150) //直接调用uboot自带的延时函数,实现延时150ms
+beep_off  //不响
+  
+硬件提示：
+SA14/GPIOC14/PWM2/VICLK2
+选择为：GPIOC14,配置为输出
+输出1：响
+输出0：不响
+
+案例4:将LED的初始化和蜂鸣器的初始化函数不再放到board_early_init_f函数中,
+分别放到两个初始化数组中:init_sequence_f和init_sequence_r中来实现案例2和案例3的功能
+但是注意函数的返回值类型是int,执行成功一定要返回0,关键还要注意顺序问题!
+
+int led_init(void) {
+      //bit[25:24] = 01
+	GPIOCALTFN0 &= ~(3 <<24);
+	GPIOCALTFN0 |= (1 << 24);
+	return 0;
+}
+
+
+   	
+	
+	
+
+
+
+
+	
+
+
+
+
+
+	
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	   
+		  
+
+	
+   

@@ -1,0 +1,475 @@
+﻿1.添加一个自己的UC应用程序并且实现开机自启动 
+应用程序添加实施步骤：
+上位机执行：
+mkdir /opt/rootfs/home/apptest
+cd /opt/rootfs/home/apptest/
+vim helloworld.c 添加如下内容：
+#include <stdio.h>
+#include <pthread.h>
+
+void *thread_func(void *args)
+{
+	while(1) {
+		printf("%s\n", __func__);
+		sleep(1);
+	}
+}
+
+int main(void)
+{
+	pthread_t tid;
+	pthread_create(&tid, NULL, thread_func, NULL);
+	sleep(100000);
+	return 0;
+}
+
+//交叉编译
+arm-cortex_a9-linux-gnueabi-gcc -o helloworld helloworld.c -lpthread
+
+下位机测试：
+下位机linux系统启动以后手动执行应用程序：
+cd /home/apptest
+ls
+  helloworld
+./helloworld 
+结果:失败
+原因：helloworld需要libpthread.so.0这个动态库,而
+根文件系统现在没有这个动态库
+解决办法：只需从交叉编译器拷贝线程处理的动态库到
+根文件系统的lib目录下[步骤参考libc,libm动态库的拷贝过程]
+如果运行出现其他动态库找不到,按照同样的方法去拷贝！
+
+2.添加应用程序的自启动功能
+     思路就是在根文件系统的启动脚本rcS中添加运行命令
+上位机执行：
+vim /opt/rootfs/etc/init.d/rcS 在文件最后添加：
+/home/apptest/helloworld & //系统运行时自动启动程序,并且后台运行
+保存退出
+重启下位机linux系统,观察程序是否能够自己运行
+
+---------------------------------------------------------------
+3.自己编写和制作一个动态库,然后编写一个UC程序
+   调用自己的动态库在下位机运行起来,同样
+   实现开机自启动
+上位机实施步骤：
+mkdir /opt/apptest/ //创建源码存放目录
+cd /opt/apptest
+vim test.h 添加如下内容
+#ifndef __TEST_H
+#define __TEST_H
+
+extern void my_test(void); //声明
+
+#endif
+保存退出
+
+vim test.c 添加：
+#include <stdio.h>
+void my_test(void) //定义
+{
+  printf("%s\n", __func__);
+}
+保存退出
+
+vim main.c 添加
+#include <stdio.h>
+#include "test.h"
+
+int main(void)
+{
+	my_test(); //调用
+	return 0;
+}
+
+//制作动态库和编译调用程序
+arm-cortex_a9-linux-gnueabi-gcc -shared -fpic
+            				-o libtest.so test.c
+arm-cortex_a9-linux-gnueabi-gcc -o main main.c -L. -ltest
+
+//拷贝应用和动态库到根文件系统
+cp main /opt/rootfs/home/apptest
+cp libtest.so /opt/rootfs/home/apptest/
+vim /opt/rootfs/etc/init.d/rcS 文件最后添加：
+export LD_LIBRARY_PATH=/home/apptest:$LD_LIBRARY_PATH
+/home/apptest/main &
+保存退出
+重启下位机的linux系统,观察main程序的打印是否运行！
+  
+继续完成以下步骤：
+当下位机的linux系统启动完毕以后,main程序自启动并且运行完毕
+接下来在下位机的linux系统中再次手动启动main程序：
+cd /home/apptest
+ls
+  main libtest.so
+./main 
+结果是运行失败,提示libtest.so动态库找不到
+问：rcS中明明已经添加了LD_LIBRARY_PATH动态库的路径
+    为何又找不到了呢？
+答：原因是rcS虽然在启动的时候被执行,并且里面先设置的
+LD_LIBRARY_PATH环境变量,但是随着rcS脚本的执行完毕
+并且退出,此脚本设置的环境变量会消亡,所以当手动再次
+运行main时,会提示libtest.so找不到啊
+问：如何解决呢？
+答：只需将环境变量的设置或者应用程序的自启动全部
+    放在另一个脚本完成即可,此脚本位于根文件系统
+    的etc目录下,名称叫profile,此脚本的执行晚于rcS
+    但是这个脚本设置的环境变量不会随着脚本的执行结束而消亡
+具体实施步骤如下：
+上位机执行：
+vim /opt/rootfs/etc/init.d/rcS 
+将以下两句话删除
+export LD_LIBRARY_PATH=/home/apptest:$LD_LIBRARY_PATH
+/home/apptest/main &
+保存退出
+
+vim /opt/rootfs/etc/profile 新建一个脚本,添加：
+#乾坤大挪移
+export LD_LIBRARY_PATH=/home/apptest:$LD_LIBRARY_PATH
+/home/apptest/main &
+保存退出
+
+//添加可执行权限
+chmod 777 /opt/rootfs/etc/profile
+
+重启下位机的linux系统
+然后再次观察main程序是否自启动,自启动执行完毕
+再次手动在下位机执行：
+env //查看LD_LIBRARY_PATH
+/home/apptest/main //此时能够正常运行
+
+总结：
+1.rcS脚本设置的环境变量是局部的
+  rcS退出,环境变量消亡
+2.profile脚本设置的环境变量是全局的
+  profile脚本的退出,环境变量不会消亡              		 
+3.rcS早于profile的执行,都是由init第一号进程来执行
+
+切记切记切记：
+1.自己制作的动态库和移植其它开源软件得到的
+  动态库一律不允许放到根文件系统的lib目录下, 防止自己的库污染了标准库
+  需要单独放到某个自己创建的目录下,例如：/home/apptest
+2.如果单独存放,还需要将库所在的路径添加到环境变量
+  LD_LIBRARY_PATH中
+  例如：export LD_LIBRARY_PATH=自己的动态库路径:$LD_LIBRARY_PATH
+3.根文件系统的lib目录只保存从交叉编译器中拷贝的
+  标准系统相关的动态库
+
+-------------------------------------------------------------
+4.问：rootfs_ext4.img从何而来？ 
+   答：其实就是将/opt/rootfs目录做成镜像文件rootfs_ext4.img即可
+	   他两包含的内容一样
+具体实施步骤如下：
+1.上位机实施步骤：
+如果是ubuntu18.04系统需要修改mke2fs.conf配置文件 ,达内虚拟机不用做！
+sudo vim /etc/mke2fs.conf 
+将里面的ext4属性修改为：
+ext4 = {
+        features = has_journal,extent,huge_file,flex_bg,dir_nlink,extra_isize
+		  inode_size = 256
+} 
+保存退出
+
+2.修改内核EMMC驱动的bug,修改方法如下：
+  否则会出现mmc -220类似的错误
+上位机执行：
+cd /opt/kernel
+vim drivers/mmc/core/mmc.c +295
+然后将if语句整体注释掉，然后保存退出 
+make uImage -j4
+ls arch/arm/boot/uImage
+cp arch/arm/boot/uImage /tftpboot 
+
+下位机测试：
+进入uboot命令行执行：
+print 
+ping 192.168.1.8
+tftp 0x48000000 uImage
+mmc write 0x48000000 0x800 0x3000
+				 
+3.然后做镜像,将/opt/rootfs目录制作成单个镜像文件rootfs_ext4.img：
+cd /opt/
+sudo dd if=/dev/zero of=rootfs_ext4.img bs=1k count=8192
+命令说明：
+dd:用于创建一个单个镜像文件(类似:盖房子),类似：touch命令
+if(input file)=/dev/zero:将来创建的单个镜像文件里面的内容全部来自设备/dev/zero
+               		 /dev/zero设备能够源源不断产生0数据     		          		   
+of(output file)=rootfs_ext4.img:指定将来创建单个镜像文件名rootfs_ext4.img,并且此文件里面填充全0(来自于/dev/zero)    
+bs(block size)=1k:生成的rootfs_ext4.img以块为单位,一块1024字节
+count=8192:总共8192块
+结论：生成的rootfs_ext4.img数据块为8MB,文件中的数据全是0
+      此命令类似先建造一个空房子
+       
+sudo mkfs.ext4 rootfs_ext4.img //格式化镜像文件rootfs_ext4.img
+                                 //并且格式化为ext4文件系统格式                                 
+                                 //把rootfs_ext4.img比作U盘
+                                 指定的文件系统格式为ext4
+                                 //类似windows下格式化U盘
+								 //类似装修房子
+  										   
+sudo mkdir /mnt/initrd //创建一个目录,作为挂节目录,类似去买个门
+sudo mount -t ext4 -o loop rootfs_ext4.img /mnt/initrd
+  命令说明：
+  挂接rootfs_ext4.img到目录/mnt/initrd,并且指定的文件系统类型ext4
+  挂接命令的结果就是将来只需要访问/mnt/initrd,本质
+  就是在访问rootfs_ext4.img里面的内容
+  类似给房子安装个门
+  
+sudo cp /opt/rootfs/* /mnt/initrd -frd //向目录initrd
+  		拷贝rootfs的内容,本质上就是向rootfs_ext4.img
+  		拷贝rootfs的内容,结果是：rootfs_ext4.img里面的内容就是/opt/rootfs里面的内容
+  	   	类似：把媳妇/老公请进去
+  	   
+sudo umount /mnt/initrd //卸载/mnt/initrd,将来initrd
+                          不再作为rootfs_ext4.img的入口
+                          类似把门封死
+cp rootfs_ext4.img /tftpboot
+
+  至此第一天烧写系统使用的rootfs_ext4.img就是这么来的！
+ 将rootfs_ext4.img拷贝到/tftpboot
+
+  向EMMC烧写战果rootfs_ext4.img
+  下位机重启,进入uboot命令行模式执行：
+  
+  1.向下位机部署系统软件之前,切记记得要进行分区规划
+  EMMC存储空间的划分：
+    0x00---0x200------1MB----------65M-----------819M------------8GB
+        保留    uboot      uImage       rootfs         大片
+               第1分区     第2分区      第3分区        第4分区
+             mmcblk0boot0  mmcblk0p1    mmcblk0p2     mmcblk0p3 //内核给分区指定的官方名称             
+    注意：uboot必须放在第1分区,S5P6818上电只能到0x200运行
+          其他镜像所在分区可以任意颠倒	 
+  
+  切记：如果对分区进行了修改,记得要对EMMC重新分区
+      利用uboot提供的fdisk命令
+      fdisk 2 2 0x100000:0x4000000  0x4100000:0x2f200000
+      说明：
+      fdisk:uboot对EMMC分区命令
+      第一个参数2：如果写0：表示对SD0卡槽的TF卡分区
+      				 如果写1：表示对SD1卡槽的TF卡分区
+      				 如果写2：表示对EMMC进行分区
+      第二个参数2：要分两个分区(暂时不给大片分区)
+      			    切记：uboot所在的第1分区不用分				  
+      0x100000:0x4000000：指定第2分区的起始地址和大小
+      0x4100000:0x2f200000：指定第3分区的起始地址和大小
+      
+    采用网络烧写下位机测试：
+	进入uboot命令行执行：
+	print 
+	ping 192.168.1.8
+    tftp 0x48000000 rootfs_ext4.img
+    mmc write 0x48000000 0x20800 0x32000
+
+  然后重启下位机uboot，进入uboot命令行执行：设置系统启动参数
+  setenv bootcmd mmc read 0x48000000 0x800  0x3000 \; bootm 48000000
+  setenv bootargs root=/dev/mmcblk0p2 console=ttySAC0,115200 rootfstype=ext4 maxcpus=1
+  saveenv
+  
+  重新启动系统,测试自己制作的rootfs_ext4.img
+  系统启动完毕,观察main程序是否自启动,看main的打印的信息
+  执行以下命令查看内核的启动参数：
+  cat /proc/cmdline
+     root=/dev/mmcblk0p2 console=ttySAC0,115200 rootfstype=ext4 maxcpus=1 //说明内核确实到第三分区挂接了自己的根文件系统             
+  
+  cd /home/apptest
+  mkdir helloworld //临时创建目录并且查看是否能够创建一个空目录
+  reboot //重启下位机
+  //下位机linux系统启动完毕,执行：
+  ls /home/apptest
+  	  helloworld //看是否还存在
+  
+  结论：可以创建,重启之后还存在,说明EXT4文件系统内容存在于
+  		  EMMC闪存的第三分区上,不会掉电丢失！
+  
+结论：
+1.rootfs_ext4.img
+本质就是一个文件,只是目前这个文件里包含的内容
+  是/opt/rootfs根文件系统的内容,并且rootfs_ext4.img里面的目录
+  和访问的文件系统格式为ext4
+2.ext4文件系统格式应用于硬盘或者EMMC,它管理的目录和文件是可读可写的
+  非压缩的,掉电数据不丢失,除了dev, proc,sys三个目录,其他目录的内容都是位于闪存上
+
+--------------------------------------------------------------------
+5.问：嵌入式开发常用norflash或者nandflash, 
+       那么文件系统就不会用ext4文件系统了
+       如何管理根文件系统rootfs包含的内容呢？
+   答：可以采用cramfs压缩只读文件系统格式
+上位机实施步骤：
+1.配置linux内核支持cramfs文件系统格式：
+cd /opt/kernel
+make menuconfig
+   File Systems->
+   	  [*] Miscellaneous filesystems  --->  
+   	        按Y键选中
+   	  		  <*>   Compressed ROM file system support (cramfs)  
+保存退出
+make uImage -j4
+cp arch/arm/boot/uImage /tftpboot 
+ 采用网络烧写下位机测试：
+	进入uboot命令行执行：
+	print 
+	ping 192.168.1.8
+    tftp 0x48000000 uImage
+	mmc write 0x48000000 0x800 0x3000
+
+2.将根文件系统rootfs制作成cramfs格式的镜像文件
+  cd /opt
+  sudo mkfs.cramfs rootfs rootfs.cramfs //将/opt/rootfs目录做成rootfs.cramfs就是单个镜像文件
+  cp rootfs.cramfs /tftpboot
+  
+下位机安装测试：
+1.向下位机部署系统软件之前,切记记得要进行分区规划
+  EMMC存储空间的划分：
+    0x00---0x200------1MB----------65M-----------819M------------8GB
+        保留    uboot      uImage       rootfs         大片
+               第1分区     第2分区      第3分区        第4分区
+             mmcblk0boot0  mmcblk0p1    mmcblk0p2     mmcblk0p3 //内核给分区指定的官方名称             
+    注意：uboot必须放在第1分区,S5P6818上电只能到0x200运行
+          其他镜像所在分区可以任意颠倒	 
+  
+  切记：如果对分区进行了修改,记得要对EMMC重新分区
+      利用uboot提供的fdisk命令
+      fdisk 2 2 0x100000:0x4000000  0x4100000:0x2f200000
+      说明：
+      fdisk:uboot对EMMC分区命令
+      第一个参数2：如果写0：表示对SD0卡槽的TF卡分区
+      				 如果写1：表示对SD1卡槽的TF卡分区
+      				 如果写2：表示对EMMC进行分区
+      第二个参数2：要分两个分区(暂时不给大片分区)
+      			    切记：uboot所在的第1分区不用分				  
+      0x100000:0x4000000：指定第2分区的起始地址和大小
+      0x4100000:0x2f200000：指定第3分区的起始地址和大小
+    
+	采用网络烧写:
+	进入uboot命令行执行：
+	print 
+	ping 192.168.1.8
+    tftp 0x48000000 rootfs.cramfs
+    mmc write 0x48000000 0x20800 0x32000
+  
+  然后重启下位机uboot，进入uboot命令行执行：设置系统启动参数
+  setenv bootcmd mmc read 0x48000000 0x800  0x3000 \; bootm 48000000
+  setenv bootargs root=/dev/mmcblk0p2 console=ttySAC0,115200 rootfstype=cramfs maxcpus=1
+  saveenv
+  
+  重新启动系统,测试自己制作的rootfs.cramfs
+  系统启动完毕,观察main程序是否自启动,看main的打印的信息
+  执行以下命令查看内核的启动参数：
+  cat /proc/cmdline
+     root=/dev/mmcblk0p2 console=ttySAC0,115200 rootfstype=cramfs maxcpus=1 //说明内核确实到第三分区挂接了自己的根文件系统             
+  
+  cd /home/apptest
+  mkdir helloworld //临时创建目录并且查看是否能够创建一个空目录
+  答：不可以创建
+
+结论：
+1.rootfs.cramfs本质就是一个文件,只是目前这个文件里包含的内容
+  是/opt/rootfs根文件系统的内容,并且rootfs.cramfs里面的目录
+  和访问的文件系统格式为cramfs
+2.cramfs文件系统格式应用于nor/nand/emmc,它管理的目录和文件是可读不可写的,
+  并且是压缩的,它特别适合根文件系统rootfs不被用户非法破坏的场合
+  一般情况下咱们会将根文件系统制作成cramfs,就是为了保护
+  
+-----------------------------------------------------------------------
+6.问：不管是emmc还是norflash,nandflash,系统运行程序都会动态的从
+       闪存拷贝到内存运行,无形之中速度肯定很慢,如何加快根文件系统
+       中应用程序或者命令的执行速度呢？
+   答：采用ramdisk文件系统(本质就是ext2文件系统格式,ext4文件系统兼容ext2
+       所以目前内核由于支持了ext4,所以也就支持ext2文件系统格式了)
+       关键ramdisk文件系统整体运行在内存，速度快！
+       缺点是占用内存并且掉电数据丢失！
+               
+   问：如何将根文件系统rootfs制作成ramdisk呢？
+具体实施步骤如下：
+1.上位机执行：
+  cd /opt/
+  dd if=/dev/zero of=initrd.img bs=1k count=8192  //盖房子
+  sudo mkfs.ext2 -F initrd.img  //装修,格式化成ext2文件系统格式
+  sudo mount -t ext2 -o loop  initrd.img /mnt/initrd //装门
+  sudo cp /opt/rootfs/* /mnt/initrd/ -a  //请人
+  sudo umount /mnt/initrd  //封门
+  gzip --best -c initrd.img > ramdisk.img //将非压缩的镜像文件initrd.img按照最高压缩比压缩成
+																	ramdisk.img镜像文件,压缩的目的是将来烧写到
+																	闪存的时候,尽量节省闪存空间,可读可写的ramdisk制作完毕
+																  
+  cp ramdisk.img /tftpboot 
+
+2.配置linux内核支持ramdisk(ram+disk=在内存中开辟一块区域当闪存)
+  cd /opt/kernel
+  make menuconfig
+      Device Drivers->
+      	  [*] Block devices  ---> 
+      	  		 //按Y选择为*    
+      	  		 <*>   RAM block device support
+      	  		    //按回车进入修改为8192,表示将来ramdisk要分配8MB内存  
+      	  		 	 (8192)  Default RAM disk size (kbytes) (NEW)
+  保存退出
+  make uImage -j4
+  cp arch/arm/boot/uImage /tftpboot 
+ 采用网络烧写下位机测试：
+	进入uboot命令行执行：
+	print 
+	ping 192.168.1.8
+    tftp 0x48000000 uImage
+	mmc write 0x48000000 0x800 0x3000
+   
+3.下位机测试：
+   重启进入uboot执行：
+   1.先进行分区规划
+    EMMC存储空间的划分：
+    0x00---0x200------1MB----------7M-----------17M-------27M-----8GB
+             保留    uboot      uImage       rootfs                  临时  			大片
+                        第1分区     第2分区      第3分区              第4分区  	  第5分区
+             mmcblk0boot0  mmcblk0p1    mmcblk0p2  mmcblk0p3 //内核给分区指定的官方名称             
+   
+   2.执行：fdisk 2 3 0x100000:0x600000 0x700000:0xa00000 0x1100000:0xa00000
+
+   3.烧写ramdisk.img
+	进入uboot命令行执行：
+	print 
+	ping 192.168.1.8
+     tftp 0x48000000 ramdisk.img
+     mmc write 0x48000000 0x3800 0x4000
+
+   4.设置系统启动参数
+     setenv bootcmd mmc read 0x48000000 0x800  0x3000 \; 
+     			mmc read 0x49000000 0x3800  0x4000 \;
+     			bootm 0x48000000
+     setenv bootargs root=/dev/ram console=ttySAC0,115200 
+     			maxcpus=1 initrd=0x49000000,8M init=/linuxrc
+     saveenv   
+  6.重新启动系统,测试自己制作的ramdisk.img
+  系统启动完毕,观察main程序是否自启动,看main的打印的信息
+  执行以下命令查看内核的启动参数：
+  cat /proc/cmdline
+     root=/dev/ram console=ttySAC0,115200 
+     			maxcpus=1 initrd=0x49000000,8M init=/linuxrc             
+  
+  cd /home/apptest
+  mkdir helloworld //临时创建目录并且查看是否能够创建一个空目录
+  答：可以创建,此目录存在于内存中
+  然后重启下位机,再次进入/home/apptest查看helloworld还存在吗？
+  答：不存在了,消失了
+  
+结论：
+1.ramdisk.img本质就是一个文件,只是目前这个文件里包含的内容
+  是/opt/rootfs根文件系统的内容,并且ramdisk.img里面的目录
+  和访问的文件系统格式为ext2
+2.ramdisk应用于所有闪存(跟闪存类型无关),因为它整体运行在内存,
+  它管理的目录和文件是可读可写的,非压缩的,
+  它运行的速度快,但是它里面创建的内容位于内存,掉电丢失
+  所以要保存数据的话,可以将数据保存到闪存上即可
+  问：如何在下位机linux系统下访问闪存某个分区呢？
+  		一旦能够访问到闪存的某个分区,将来可以把数据保存到
+  		闪存上即可,放置内存中的数据丢失
+  答：通过mount命令
+  例如：
+  下位机linux启动完毕执行：
+  mkfs.ext2 /dev/mmcblk0p3 //将第四分区格式化为ext2文件系统格式,只做一次
+  mount -t ext2 /dev/mmcblk0p3 /mnt  //只要系统复位重启都需要挂接,所以要想自动挂接,可以将命令写入rcS或者profile
+  结果是将来访问/mnt目录本质就是访问EMMC的第四分区
+  cd /mnt  //实质进入第四分区
+  mkdir helloworld //本质在EMMC第四分区创建一个新目录,数据不会丢失
+  问：如何验证有没有丢失
+      提示：执行reboot命令重启，然后重新mount查看
+
+  

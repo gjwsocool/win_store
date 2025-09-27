@@ -1,0 +1,2173 @@
+{
+    "formula": "$0+$1+$2+$3+$4",
+    "node_id": "17d4266a-65f7-4e8e-b058-7b9533ae597b",
+    "node_name": "东部作战指标体系-勿删除",
+    "node_type": "composite",
+    "normalization_alg": {
+        "alg": "MINMAX",
+        "max_value": -1,
+        "min_value": -1
+    },
+    "sub_node": [
+        {
+            "formula": "$0+$1+$2+$3+$4+$5",
+            "node_id": "e35ad8b7-d038-4042-8b88-3fe0747402f3",
+            "node_name": "任务完成情况",
+            "node_type": "composite",
+            "normalization_alg": {
+                "alg": "MINMAX",
+                "max_value": -1,
+                "min_value": -1
+            },
+            "sub_node": [
+                {
+                    "formula": "$0/$1",
+                    "node_id": "807cac46-51c4-4e64-8aec-c4a4f00dda77",
+                    "node_name": "弹药命中率",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001001",
+                            "atomic_metric_name": "弹药命中数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "253665f4-f14a-4a77-81d9-1bbb12d65206",
+                            "node_name": "弹药命中数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001002",
+                            "atomic_metric_name": "弹药发射数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "2632f2a0-d4be-4350-9378-d9e3be0a1bcc",
+                            "node_name": "弹药发射数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.17,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "b2fe90f6-6285-4191-8fb2-c4906469df12",
+                    "node_name": "弹药突防率",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001003",
+                            "atomic_metric_name": "弹药突防数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "8351ae94-9330-4af2-82ae-63e204edbddb",
+                            "node_name": "弹药突防数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001002",
+                            "atomic_metric_name": "弹药发射数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "fe906e13-84fd-4046-b4e9-ed494fc2c426",
+                            "node_name": "弹药发射数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.17,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "888c663c-799f-4086-9bd5-9150a6073f14",
+                    "node_name": "火力打击任务完成率",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001012",
+                            "atomic_metric_name": "目标摧毁数量",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "02f73322-5606-4c46-826a-911ba972900a",
+                            "node_name": "目标摧毁数量",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001008",
+                            "atomic_metric_name": "目标总数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "5295bc72-19f8-4f80-a114-4b0a81bcf490",
+                            "node_name": "目标总数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.17,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "2c3c73ad-7092-4442-835e-0f397b968e5b",
+                    "node_name": "目标命中率",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001007",
+                            "atomic_metric_name": "命中目标数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "1f271d41-73b6-4929-b5dc-cde776f4d60d",
+                            "node_name": "命中目标数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001008",
+                            "atomic_metric_name": "目标总数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "27b83137-a7bf-4855-a893-6285f189dda4",
+                            "node_name": "目标总数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.17,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0+$1+$2+$3",
+                    "node_id": "1d6d3eb1-4109-4943-a2c9-4820f2dc02c3",
+                    "node_name": "蓝方战损情况",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "formula": "$0/$1",
+                            "node_id": "14746b07-7a4e-4f2c-9dcb-37047c44e5f3",
+                            "node_name": "轻度毁伤",
+                            "node_type": "composite",
+                            "normalization_alg": {
+                                "alg": "MINMAX",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "sub_node": [
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,轻度毁伤)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [
+                                            "轻度毁伤"
+                                        ],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "5649aa26-1916-4687-8ce4-b709ec3503dd",
+                                    "node_name": "资源数量(蓝方,轻度毁伤)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                },
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "37d399a8-fa70-4dd3-b3cc-1a9f35fc3d8f",
+                                    "node_name": "资源数量(蓝方)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                }
+                            ],
+                            "weight": 0.2,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "formula": "$0/$1",
+                            "node_id": "602886f2-a21e-46ab-af42-c61516d9474f",
+                            "node_name": "中度毁伤",
+                            "node_type": "composite",
+                            "normalization_alg": {
+                                "alg": "MINMAX",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "sub_node": [
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,中度毁伤)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [
+                                            "中度毁伤"
+                                        ],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "3c95d9a3-5b61-46f4-95f8-55c3710bbb58",
+                                    "node_name": "资源数量(蓝方,中度毁伤)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                },
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "671b9a6f-61c3-4fe8-92f0-05e615bb39b7",
+                                    "node_name": "资源数量(蓝方)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                }
+                            ],
+                            "weight": 0.5,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "formula": "$0/$1",
+                            "node_id": "4eabcdc0-3379-4304-b380-e5c1f729e3a1",
+                            "node_name": "重度毁伤",
+                            "node_type": "composite",
+                            "normalization_alg": {
+                                "alg": "MINMAX",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "sub_node": [
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,重度毁伤)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [
+                                            "重度毁伤"
+                                        ],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "e9292042-0ba3-4237-9b1a-d8c6dd328d29",
+                                    "node_name": "资源数量(蓝方,重度毁伤)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                },
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "f3f37acf-bedd-4ced-bb31-a68714e5bf93",
+                                    "node_name": "资源数量(蓝方)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                }
+                            ],
+                            "weight": 0.8,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "formula": "$0/$1",
+                            "node_id": "1dbec73b-82ae-4cec-a3ff-92f2db14e84a",
+                            "node_name": "完全毁伤",
+                            "node_type": "composite",
+                            "normalization_alg": {
+                                "alg": "MINMAX",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "sub_node": [
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,摧毁)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [
+                                            "摧毁"
+                                        ],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "7866cf91-be2e-4f5a-8087-04c7d4ae352b",
+                                    "node_name": "资源数量(蓝方,摧毁)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                },
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "11937207-3367-4dc2-87ba-f7ac6d0be9df",
+                                    "node_name": "资源数量(蓝方)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                }
+                            ],
+                            "weight": 1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.17,
+                    "weight_allocation_alg": "EXPERT_SCORING"
+                },
+                {
+                    "formula": "$0+$1+$2",
+                    "node_id": "6d9a55e1-8976-4b72-ba12-3e8978e1cb32",
+                    "node_name": "重要等级目标毁伤",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "formula": "$0/$1",
+                            "node_id": "ca201571-7a05-446e-b10d-ccdd1523c095",
+                            "node_name": "一级目标毁伤",
+                            "node_type": "composite",
+                            "normalization_alg": {
+                                "alg": "MINMAX",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "sub_node": [
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [
+                                            "轻度毁伤",
+                                            "中度毁伤",
+                                            "重度毁伤",
+                                            "摧毁"
+                                        ],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [
+                                            "一级"
+                                        ],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "add0be44-5212-4adb-9950-7354461afccc",
+                                    "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                },
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,一级)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [
+                                            "一级"
+                                        ],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "29dc290f-6b44-4f34-9652-e2581f6ee0c3",
+                                    "node_name": "资源数量(蓝方,一级)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                }
+                            ],
+                            "weight": 0.5,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "formula": "$0/$1",
+                            "node_id": "ff3b95e9-20ba-4678-a046-d818e457231a",
+                            "node_name": "二级目标毁伤",
+                            "node_type": "composite",
+                            "normalization_alg": {
+                                "alg": "MINMAX",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "sub_node": [
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [
+                                            "轻度毁伤",
+                                            "中度毁伤",
+                                            "重度毁伤",
+                                            "摧毁"
+                                        ],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [
+                                            "二级"
+                                        ],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "ebd40ee0-5316-45aa-9105-d4eea2373f24",
+                                    "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                },
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,二级)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [
+                                            "二级"
+                                        ],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "8716dd9c-16cd-4e93-8140-6fa052ee260f",
+                                    "node_name": "资源数量(蓝方,二级)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                }
+                            ],
+                            "weight": 0.3,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "formula": "$0/$1",
+                            "node_id": "f62bedc4-8659-4dc6-b5d0-a75a02f1369c",
+                            "node_name": "三级目标毁伤",
+                            "node_type": "composite",
+                            "normalization_alg": {
+                                "alg": "MINMAX",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "sub_node": [
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [
+                                            "轻度毁伤",
+                                            "中度毁伤",
+                                            "重度毁伤",
+                                            "摧毁"
+                                        ],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [
+                                            "三级"
+                                        ],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "19a0758d-587c-43d0-8fba-d06b22904847",
+                                    "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                },
+                                {
+                                    "atomic_metric_id": "EVA001009",
+                                    "atomic_metric_name": "资源数量(蓝方,三级)",
+                                    "config": {
+                                        "ammo_type": [],
+                                        "damage_level": [],
+                                        "equipment_type": [],
+                                        "faction": "蓝方",
+                                        "platform": "",
+                                        "significance": [
+                                            "三级"
+                                        ],
+                                        "task_name": "",
+                                        "task_style": ""
+                                    },
+                                    "node_id": "3c77ac27-0788-4e78-86e3-15ecd0b9bd63",
+                                    "node_name": "资源数量(蓝方,三级)",
+                                    "node_type": "atomic",
+                                    "normalization_alg": {
+                                        "alg": "1",
+                                        "max_value": -1,
+                                        "min_value": -1
+                                    },
+                                    "weight": -0.1,
+                                    "weight_allocation_alg": "PJSF"
+                                }
+                            ],
+                            "weight": 0.2,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.17,
+                    "weight_allocation_alg": "EXPERT_SCORING"
+                }
+            ],
+            "weight": 0.5,
+            "weight_allocation_alg": "PJSF"
+        },
+        {
+            "formula": "$0+$1+$2+$3+$4+$5+$6",
+            "node_id": "2345c4a0-4d2b-43f1-a42c-8efa8706eceb",
+            "node_name": "敌方体系能力变化",
+            "node_type": "composite",
+            "normalization_alg": {
+                "alg": "MINMAX",
+                "max_value": -1,
+                "min_value": -1
+            },
+            "sub_node": [
+                {
+                    "formula": "$0/$1",
+                    "node_id": "3a43837b-014f-491f-ace5-8e8720fc2246",
+                    "node_name": "敌方侦察预警体系能力变化",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "侦察预警"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "15ca7c0e-f669-4113-90e7-e4db18b3cb44",
+                            "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,侦察预警)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "侦察预警"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "dee3ef83-0be2-4d48-9b0f-1453f5d1622e",
+                            "node_name": "资源数量(蓝方,侦察预警)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "65a4b6a5-84ba-4fd7-b714-82274023b018",
+                    "node_name": "敌方作战指管体系能力变化",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "作战指管"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "189be10b-2c7d-4cdb-9c60-ca2f9c34900a",
+                            "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,作战指管)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "作战指管"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "c83ba9e1-add7-47a6-940c-58360059f1f9",
+                            "node_name": "资源数量(蓝方,作战指管)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "68c8cdca-3bb5-4427-a176-b33cd895d49a",
+                    "node_name": "敌方陆基火力体系能力变化",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,轻度毁伤,重...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "重度毁伤",
+                                    "中度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "反制作战"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "fd1a3133-f60d-4468-a88a-61ec9100cf04",
+                            "node_name": "资源数量(蓝方,轻度毁伤,重...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,反制作战)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "反制作战"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "b0f36658-2247-4cca-af57-27554962ba3e",
+                            "node_name": "资源数量(蓝方,反制作战)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "7172974e-57c5-4d9e-8ac7-4f403faa4361",
+                    "node_name": "敌方制空作战体系能力变化",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "制空作战"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "33d840ab-3145-4062-99f3-f084499540bb",
+                            "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,制空作战)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "制空作战"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "5e65e390-09cd-4a50-b41c-5f0e8c22057b",
+                            "node_name": "资源数量(蓝方,制空作战)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "5eeab5c1-f098-4fbb-a942-d4acadbab624",
+                    "node_name": "敌方制海作战体系能力变化",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "制海作战"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "c3135205-3ef9-47a6-b17b-dd144c79ed13",
+                            "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,制海作战)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "制海作战"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "6d34f75f-0571-4e59-93a1-eb428c79b4bc",
+                            "node_name": "资源数量(蓝方,制海作战)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "ca96cd66-d606-4fbb-9672-6d0e8c1da729",
+                    "node_name": "敌方地面防空体系能力变化",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "地面防空"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "57f45a62-3f9e-4ea0-a25c-5762d6c38d9d",
+                            "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,地面防空)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "地面防空"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "c00c8ab2-6d1e-41b8-b5f0-e5efaf6446e9",
+                            "node_name": "资源数量(蓝方,地面防空)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0/$1",
+                    "node_id": "490f9aa8-b146-4af9-ae7b-b2ec9d591e8d",
+                    "node_name": "敌方后装保障体系能力变化",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "后装保障"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "13af0516-46f7-4d63-b8f4-efc5a035b50c",
+                            "node_name": "资源数量(蓝方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(蓝方,后装保障)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "后装保障"
+                                ],
+                                "faction": "蓝方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "cff002f6-d493-4437-8c71-88bfa696f331",
+                            "node_name": "资源数量(蓝方,后装保障)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                }
+            ],
+            "weight": 0.2,
+            "weight_allocation_alg": "PJSF"
+        },
+        {
+            "formula": "$0",
+            "node_id": "8bf786a4-792a-42fe-936d-c94902e4e717",
+            "node_name": "弹药冗余情况",
+            "node_type": "composite",
+            "normalization_alg": {
+                "alg": "MINMAX",
+                "max_value": -1,
+                "min_value": -1
+            },
+            "sub_node": [
+                {
+                    "formula": "$0/$1",
+                    "node_id": "11d38692-18f1-4518-b339-d99ff4138ff6",
+                    "node_name": "弹药使用率",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001002",
+                            "atomic_metric_name": "弹药发射数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "a2481ed5-b649-46ae-8106-81dae30637a3",
+                            "node_name": "弹药发射数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001004",
+                            "atomic_metric_name": "弹药总数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "6ecb1c4c-8e5f-4984-a17d-f208a74cc70c",
+                            "node_name": "弹药总数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 1,
+                    "weight_allocation_alg": "PJSF"
+                }
+            ],
+            "weight": 0.1,
+            "weight_allocation_alg": "PJSF"
+        },
+        {
+            "formula": "$0+$1+$2+$3+$4+$5+$6",
+            "node_id": "ffbfa9b2-b8fb-4e08-a020-e1facdfb471c",
+            "node_name": "我方战损情况",
+            "node_type": "composite",
+            "normalization_alg": {
+                "alg": "MINMAX",
+                "max_value": -1,
+                "min_value": -1
+            },
+            "sub_node": [
+                {
+                    "formula": "($0-$1)/$3",
+                    "node_id": "69911bdf-dea2-4065-8bff-d54083e62eb0",
+                    "node_name": "我方侦察预警体系战损",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "侦察预警"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "e5083c1b-2378-4d1b-89e9-a72f335fb0d7",
+                            "node_name": "资源数量(红方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,侦察预警)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "侦察预警"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "4e2e0311-fd1b-4675-9de9-7fa20808be9b",
+                            "node_name": "资源数量(红方,侦察预警)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "($0-$1)/$3",
+                    "node_id": "741c6f9a-e414-4899-8efa-e8a658a13638",
+                    "node_name": "我方作战指管体系战损",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "作战指管"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "1c51942a-2c39-41a9-9615-f35c94071b86",
+                            "node_name": "资源数量(红方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,作战指管)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "作战指管"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "c13cf66b-bd7a-4c58-a237-da154e01967f",
+                            "node_name": "资源数量(红方,作战指管)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "($0-$1)/$3",
+                    "node_id": "2c28ce40-b72f-4045-a050-405aa3e8b90e",
+                    "node_name": "我方陆基火力体系战损",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "反制作战"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "b2f3bf7d-6bc5-4f08-97c3-c1f8a629668c",
+                            "node_name": "资源数量(红方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,反制作战)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "反制作战"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "963c8afd-261e-49cb-bdbf-be360bdca145",
+                            "node_name": "资源数量(红方,反制作战)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "($0-$1)/$3",
+                    "node_id": "95449237-1e8d-43df-ba6f-f7fec77cc9d1",
+                    "node_name": "我方制空作战体系战损",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "制空作战"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "00ed3223-4381-4181-8cdd-b4ff6cab179d",
+                            "node_name": "资源数量(红方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,制空作战)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "制空作战"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "36120f70-5306-4ce9-8e1a-aca5f4fac189",
+                            "node_name": "资源数量(红方,制空作战)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "($0-$1)/$3",
+                    "node_id": "3bd9d669-b787-4d78-aa2c-25d75f88bd5e",
+                    "node_name": "我方制海作战体系战损",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "制海作战"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "b5e1ce27-321a-4517-84ca-1b2465baa93e",
+                            "node_name": "资源数量(红方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,制海作战)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "制海作战"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "1a94772f-6065-4ce8-8de7-fb5e043456ee",
+                            "node_name": "资源数量(红方,制海作战)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "($0-$1)/$3",
+                    "node_id": "4e4aee10-cf2b-4e4c-85d7-a5ce89da2c81",
+                    "node_name": "我方地面防空体系战损",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "地面防空"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "335a6398-bf36-4c6e-baa4-0d9aee780406",
+                            "node_name": "资源数量(红方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,地面防空)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "地面防空"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "22cc4b78-5cb4-438f-b26d-4e58c0bb12e7",
+                            "node_name": "资源数量(红方,地面防空)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "($0-$1)/$3",
+                    "node_id": "3d0f337d-f2cf-4004-bade-efb967c68515",
+                    "node_name": "我方后装保障体系战损",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,轻度毁伤,中...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "轻度毁伤",
+                                    "中度毁伤",
+                                    "重度毁伤",
+                                    "摧毁"
+                                ],
+                                "equipment_type": [
+                                    "后装保障"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "6e6b6a73-3b2d-40cb-a919-a2df3523b40e",
+                            "node_name": "资源数量(红方,轻度毁伤,中...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,后装保障)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [
+                                    "后装保障"
+                                ],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "01fe66d7-29a2-4d2c-831c-10b822c9853c",
+                            "node_name": "资源数量(红方,后装保障)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.14,
+                    "weight_allocation_alg": "PJSF"
+                }
+            ],
+            "weight": 0.2,
+            "weight_allocation_alg": "PJSF"
+        },
+        {
+            "formula": "$0/$1",
+            "node_id": "0b192019-5d74-4f5f-90ab-3de26e1c6c61",
+            "node_name": "目标打击费效比",
+            "node_type": "composite",
+            "normalization_alg": {
+                "alg": "MINMAX",
+                "max_value": -1,
+                "min_value": -1
+            },
+            "sub_node": [
+                {
+                    "atomic_metric_id": "EVA001010",
+                    "atomic_metric_name": "弹药消耗价值(红方)",
+                    "config": {
+                        "ammo_type": [],
+                        "damage_level": [],
+                        "equipment_type": [],
+                        "faction": "红方",
+                        "platform": "",
+                        "significance": [],
+                        "task_name": "",
+                        "task_style": ""
+                    },
+                    "node_id": "9d7bb92b-d8db-4cad-87b6-62c908498635",
+                    "node_name": "弹药消耗价值(红方)",
+                    "node_type": "atomic",
+                    "normalization_alg": {
+                        "alg": "1",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "weight": -0.1,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "atomic_metric_id": "EVA001011",
+                    "atomic_metric_name": "毁伤目标价值(红方)",
+                    "config": {
+                        "ammo_type": [],
+                        "damage_level": [],
+                        "equipment_type": [],
+                        "faction": "红方",
+                        "platform": "",
+                        "significance": [],
+                        "task_name": "",
+                        "task_style": ""
+                    },
+                    "node_id": "e9e59662-2f21-4c95-bc23-56a05d6d809a",
+                    "node_name": "毁伤目标价值(红方)",
+                    "node_type": "atomic",
+                    "normalization_alg": {
+                        "alg": "1",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "weight": -0.1,
+                    "weight_allocation_alg": "PJSF"
+                }
+            ],
+            "weight": 0.1,
+            "weight_allocation_alg": "PJSF"
+        },
+        {
+            "formula": "$0+$1+$2+$3",
+            "node_id": "16fa07a9-8a12-46b5-bd32-7218f6d4f918",
+            "node_name": "固定数值",
+            "node_type": "composite",
+            "normalization_alg": {
+                "alg": "MINMAX",
+                "max_value": -1,
+                "min_value": -1
+            },
+            "sub_node": [
+                {
+                    "formula": "$0/$1",
+                    "node_id": "52b6a48b-199e-44c9-85a4-36120546c495",
+                    "node_name": "红方任务完成率",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001012",
+                            "atomic_metric_name": "目标摧毁数量",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "c3defc8b-cf8d-458f-80fb-141a1e8a8f54",
+                            "node_name": "目标摧毁数量",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        },
+                        {
+                            "atomic_metric_id": "EVA001008",
+                            "atomic_metric_name": "目标总数量(红方)",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "1829962a-5458-4b1a-af8d-fdadfe5a1d74",
+                            "node_name": "目标总数量(红方)",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.25,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0",
+                    "node_id": "7a91a5af-8838-4486-ad27-ce843090a9d8",
+                    "node_name": "目标摧毁数量",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001012",
+                            "atomic_metric_name": "目标摧毁数量",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "ea4068fe-fc5b-4a0b-8820-1ec9a5fd419e",
+                            "node_name": "目标摧毁数量",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.25,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0",
+                    "node_id": "59b0b174-b3c0-43ce-9125-e893fb611b8f",
+                    "node_name": "红方弹药消耗",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001002",
+                            "atomic_metric_name": "弹药发射数量",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "7936c3e0-7119-4272-9876-ff2239c3934d",
+                            "node_name": "弹药发射数量",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.25,
+                    "weight_allocation_alg": "PJSF"
+                },
+                {
+                    "formula": "$0",
+                    "node_id": "c73cb7e1-751b-43d2-a7ba-e606664601b8",
+                    "node_name": "红方战损量",
+                    "node_type": "composite",
+                    "normalization_alg": {
+                        "alg": "MINMAX",
+                        "max_value": -1,
+                        "min_value": -1
+                    },
+                    "sub_node": [
+                        {
+                            "atomic_metric_id": "EVA001009",
+                            "atomic_metric_name": "资源数量(红方,完好,摧毁,...",
+                            "config": {
+                                "ammo_type": [],
+                                "damage_level": [
+                                    "完好",
+                                    "摧毁",
+                                    "重度毁伤",
+                                    "中度毁伤",
+                                    "轻度毁伤"
+                                ],
+                                "equipment_type": [],
+                                "faction": "红方",
+                                "platform": "",
+                                "significance": [
+                                    "一级",
+                                    "二级",
+                                    "三级"
+                                ],
+                                "task_name": "",
+                                "task_style": ""
+                            },
+                            "node_id": "e55b164b-2298-4749-8f85-509cd4ba86c5",
+                            "node_name": "资源数量(红方,完好,摧毁,...",
+                            "node_type": "atomic",
+                            "normalization_alg": {
+                                "alg": "1",
+                                "max_value": -1,
+                                "min_value": -1
+                            },
+                            "weight": -0.1,
+                            "weight_allocation_alg": "PJSF"
+                        }
+                    ],
+                    "weight": 0.25,
+                    "weight_allocation_alg": "PJSF"
+                }
+            ],
+            "weight": 0.5,
+            "weight_allocation_alg": "PJSF"
+        }
+    ],
+    "weight": 0.2,
+    "weight_allocation_alg": "EXPERT_SCORING",
+    "zbid": "1734593294947"
+}

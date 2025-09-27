@@ -1,0 +1,131 @@
+案例1:向linux内核添加LED驱动程序，目前咱们选择为*方式
+上位机实施步骤：
+1.获取LED驱动代码：led_drv.rar/
+	led_drv.c:LED驱动程序
+	led_test.c:LED应用程序
+2.拷贝LED驱动程序到linux内核源码中
+	cp led_drv.c  /opt/kernel/drivers/char/
+3.修改内核的Kconfig添加菜单选项和修改Makefile添加编译支持
+	cd /opt/kernel
+	vim drivers/char/Kconfig 添加
+	config TARENA_LED  
+		tristate "tarena led driver"
+		help
+			this is a x6818 board led driver
+	保存退出
+	vim drivers/char/Makefile 添加
+	obj-$(CONFIG_TARENA_LED) += led_drv.o
+	保存退出
+4.配置内核源码
+	cd /opt/kernel
+	make menuconfig
+	按/键搜索TARENA_LED,得到其位置
+	按Y键选择为*
+	保存退出
+	//养成好习惯，查看配置结果
+	vim .config
+	搜搜CONFIG_TARENA_LED看其值是否是y
+	如果不是y重新检查
+5.编译内核和驱动程序
+	cd /opt/kernel
+	make uImage -j4  
+	cp arch/arm/boot/uImage /tftpboot
+	结果：此时的uImage中就已经包含了LED驱动程序led_drv.c
+	利用网络下载：进入uboot命令行：
+	tftp 0x48000000 uImage 
+	mmc write 0x48000000 0x800 0x3000
+	重启下位机，进入下位机linux系统          
+	
+6.交叉编译测试程序
+	mkdir /opt/rootfs/home/drivers/  注意：/opt/rootfs就是根文件系统
+	cp led_test.c /opt/rootfs/home/drivers
+	cd /opt/rootfs/home/drivers/
+	arm-cortex_a9-linux-gnueabi-gcc -o led_test led_test.c
+
+下位机测试：
+重启下位机，进入uboot命令行执行：
+print //查看bootargs是否采用nfs网络服务来挂接上位机的根文件系统，不如不是，按照以下命令重新设置 
+setenv bootargs root=/dev/nfs nfsroot=192.168.1.8:/opt/rootfs
+	 ip=192.168.1.110:192.168.1.8:192.168.1.1:255.255.255.0
+	init=/linuxrc console=ttySAC0,115200 maxcpus=1 lcd=wy070ml tp=gslx680-linux
+saveenv
+print //查看对不对
+boot //会自动执行bootcmd环境变量的命令，也就是加载内核和启动内核
+系统启动完毕，在下位机linux系统中执行：
+cd /home/drivers
+ls
+	led_test.c led_test
+//运行LED的测试程序（UC编写的一个应用程序）
+./led_test on  1 //开第一个灯
+./led_test off 1 //关第一个灯
+./led_test on 2 //开第二个灯
+./led_test off 2 //关第二个灯
+...
+
+案例2：向linux内核添加LED驱动，目前采用选择为M方式
+上位机实施步骤：
+1.配置linux内核源码
+   cd /opt/kernel
+    make menuconfig
+    搜索"TARENA_LED",找到其位置
+    然后按M键选择为M
+    保存退出
+    vim .config
+    搜索CONFIG_TARENA_LED是否为m
+    如果不是请重新检查配置
+
+2.单独重新编译linux内核源码
+    cd /opt/kernel
+    make uImage -j4
+    结果：此时的uImage中不再包含LED驱动了
+	利用网络下载：进入uboot命令行：
+	tftp 0x48000000 uImage 
+	mmc write 0x48000000 0x800 0x3000
+	
+3.单独编译LED驱动
+    cd /opt/kernel
+    make modules 
+    结果：将led_drv.c 单独编译生成led_drv.ko
+    ls drivers/char/led_drv.ko 
+    cp drivers/char/led_drv.ko /opt/rootfs/home/drivers 将编译生成的LED驱动模块文件拷贝根文件系统中
+
+4.交叉编译测试程序
+	mkdir /opt/rootfs/home/drivers/  注意：/opt/rootfs就是根文件系统
+	cp led_test.c /opt/rootfs/home/drivers
+	cd /opt/rootfs/home/drivers/
+	arm-cortex_a9-linux-gnueabi-gcc -o led_test led_test.c
+
+下位机测试：
+重启下位机，进入uboot命令行执行：
+print //查看bootargs是否采用nfs网络服务来挂接上位机的根文件系统，不如不是，按照以下命令重新设置
+setenv bootargs root=/dev/nfs nfsroot=192.168.1.8:/opt/rootfs
+	 ip=192.168.1.110:192.168.1.8:192.168.1.1:255.255.255.0
+	init=/linuxrc console=ttySAC0,115200 maxcpus=1 lcd=wy070ml tp=gslx680-linux
+saveenv
+print //查看对不对
+boot
+
+系统启动完毕，在下位机linux系统中执行：
+cd /home/drivers
+ls
+	led_test 应用程序 
+	led_drv.ko 驱动程序
+
+insmod led_drv.ko //向linux内核安装LED驱动，位于内存中，insmod=insert module
+
+运行应用程序测试：
+./led_test on  1 //开第一个灯
+./led_test off 1 //关第一个灯
+./led_test on 2 //开第二个灯
+./led_test off 2 //关第二个灯
+...
+
+rmmod led_drv //从linux内核中卸载LED驱动，rmmod=remove module
+
+
+
+
+
+
+
+	

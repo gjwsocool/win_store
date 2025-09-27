@@ -1,0 +1,42 @@
+4.利用sourceinsight阅读源代码，掌握代码的执行流程
+4.1.windows安装sourceinsight
+      获取安装包：sourceinsight35.zip，解压缩，点击Si3569Setup.exe安装，然后一路next,
+      最后提示需要输入破解码，破解码在文件SN.txt中，随便拷贝一个即可！
+
+4.2.在windows系统下解压缩一份uboot源码
+    把porting_resource/uboot.tar.bz2在windows系统解压缩
+    例如:存放目录:D:\uboot
+
+4.2.打开sourceinsight软件,创建uboot源码工程
+         Project->New Project->指定工程名称：uboot
+         		       指定保存路劲：指定为uboot源码的根目录
+         ->OK->OK->Show...前面的勾去掉->Add ALL->将新出现的对话框两个勾都选中
+         Close->在软件右边出现文件的列表->可以点击
+         列表中的文件进行阅读
+         
+         同步代码：
+         Project->Sync...->将Add new file...前面的勾加上
+         ->OK
+
+    添加对汇编文件的支持:
+    Options->Document options->Document type:选择C source file
+    在后面的文件过滤器中添加:*.c;*.h;*.s;*.S
+
+4.4.源码阅读
+         将光标移动要变量,宏,函数位置,点击右键
+         选中"jump to def..."完成跳转
+         
+         返回只需按"<-"即可
+         
+         按"R"可以进行搜索
+         
+4.5.sourceinsight中文乱码
+         记事本打开乱码的文件
+         直接另存为时,只需将编码由UTF-8改为该ANSI
+         然后保存即可 				
+
+4.6.修改字体大小
+	Options->Document Options->Screen Fonts->指定字体大小即可
+	
+	
+	

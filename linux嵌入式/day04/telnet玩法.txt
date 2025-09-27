@@ -1,0 +1,23 @@
+1.拷贝nss,nsl相关动态库到lib目录，上位机执行：
+cp /opt/toolchains/arm-cortex_a9-linux-gnueabi/sysroot/lib/libnss_* /opt/rootfs/lib/ -d
+cp /opt/toolchains/arm-cortex_a9-linux-gnueabi/sysroot/lib/libnsl* /opt/rootfs/lib/ -d
+
+2.下位机linux系统中执行：
+vi /etc/passwd 添加如下内容：
+root:x:0:0:root:/root:/bin/sh
+保存退出
+
+vi /etc/group 添加如下内容： 
+root:x:0:
+保存退出 
+
+adduser root  
+passwd root 
+此时输入新的密码例如：123456,然后确认新的密码：123456
+
+telnetd 启动telnetd服务器程序
+
+3.上位机远程登录，执行：
+telnet 192.168.1.110  
+输入用户名：root 
+输入密码：123456

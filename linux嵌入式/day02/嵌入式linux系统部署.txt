@@ -1,0 +1,148 @@
+实战演练嵌入式linux系统部署,具体实施步骤：
+1.获取三大软件：
+	ubootpak.bin:uboot的二进制可执行文件，裸板课程已经烧写完毕,这里不用再次烧写
+	uImage：linux内核的二进制可执行文件
+	rootfs_ext4.img:根文件系统rootfs的二进制可执行文件
+	uImage和rootfs_ext4.img位于：
+		porting_resource.rar/uImage(5MB多)
+		porting_resource.rar/rootfs_ext4.img(100MB)
+	
+2.将uImage,rootfs_ext4.img烧写到下位机EMMC之前，先对EMMC进行分区规划
+   EMMC分区规划如下：
+   0-------512----------1M--------------65M---------------819M--------------剩余
+      保留 	      uboot	             uImage	             rootfs	                     大片
+		        第一分区	             第二分区              第三分区		          暂时不分
+               mmcblk0boot0   	mmcblk0p1    mmcblk0p2	//linux内核给每个分区指定的名称
+
+3.正式根据分区规划对EMMC进行分区
+  重启下位机，进入uboot命令行模式执行：
+  fdisk  2  2 0x100000:0x4000000 0x4100000:0x2f200000
+  说明：
+  fdisk:uboot自带的分区命令
+  第一个参数2：明确：TF卡,SD卡,EMMC硬件特性一模一样，统称MMC
+	    如果传递0：表示对SD0卡槽的TF进行分区
+	    如果传递1：表示对SD1卡槽的TF进行分区
+	    如果传递2：表示对EMMC进行分区 
+  第二个参数2：表示要分两个分区，分别是uImage和rootfs所在的分区
+	    注意：uboot所在的分区由linux内核自己来分
+  0x100000:0x4000000:指定第二分区uImage所在的分区起始地址和大小
+  0x4100000:0x2f200000：指定第三分区rootfs所在的分区起始地址和大小
+	
+4.利用网络下载uImage和rootfs_ext4.img镜像文件到第二分区和第三分区
+先将uImage文件和rootfs_ext4.img文件拷贝到上位机linux系统的/tftpboot共享目录中
+
+重启下位机,进入下位机uboot命令行执行:
+print //确保ipaddr和serverip(确保是192.168.1.8)一定要在同一个网段
+
+ping 192.168.1.8  //确保网络时联通的
+
+tftp 0x48000000 uImage  //利用tftp服务从上位机的/tftpboot共享目录中下载uImage到下位机内存0x480000000
+
+mmc write 0x48000000 0x800 0x3000 //将uImage从内存的0x48000000写入到EMMC的0x800起始地址(以sector=512字节为单位)
+				    烧写0x3000这么多块(6M),比文件本身大即可
+
+tftp 0x48000000 rootfs_ext4.img //利用tftp服务从上位机的/tftpboot共享目录中下载rootfs到下位机内存0x480000000
+
+mmc write 0x48000000  0x20800  0x32000 //将rootfs从内存的0x48000000写入到EMMC的0x20800起始地址(以sector=512字节为单位)
+				    烧写0x32000这么多块(100M)
+   
+至此嵌入式linux三大软件烧写完毕！
+
+6.设置嵌入式linux系统启动的两个必要参数
+  明确：uboot中有两个重要的环境变量：bootcmd和bootargs
+  bootcmd环境变量作用：当uboot启动，出现3,2,1倒计时，如果倒计时没有被中断,倒计时为0，uboot会自动执行
+						bootcmd环境变量指定的命令，此命令用于将linux内核从EMMC的第二分区中拷贝到内存
+  			或者直接在uboot命令行输入boot命令也能直接去执行bootcmd环境变量的命令
+  bootargs环境变量作用：其设置的环境变量值就是给linux内核传递的启动参数，告诉linux内核将来要找的根文件系统
+						rootfs在某个地方，例如：EMMC的第三分区
+  重启下位机，进入uboot命令行执行：
+  setenv bootcmd mmc read  0x48000000 0x800 0x3000 \;  bootm 0x48000000
+  saveenv
+  print //打印uboot的环境变量，查看bootcmd是否设置成功
+  说明：
+  setenv:用于uboot来设置环境变量的值
+  saveenv:用于uboot来保存环境变量的值到EMMC上
+  结论：最终bootcmd环境变量的值为：mmc read  0x48000000 0x800 0x3000 \; bootm 0x48000000
+  mmc read:uboot命令，用于将EMMC上的数据读取到内存中
+  0x48000000:读取到内存的0x48000000这个起始地址，也就是将来从EMMC上读取的数据放到内存的0x48000000这个地址上
+  0x800:从EMMC的0x800起始地址开始拷贝读取数据
+	注意：mmc read命令操作EMMC时，起始地址和大小必须以块(sector)为单位，不再以字节为单位
+	EMMC的1个块(sector)为512字节(16进制为0x200)
+	所以：0x800 = uImage所在的EMMC分区起始地址0x100000(1M)/0x200
+ 0x3000:指定从EMMC读取的数据大小（同样是以sector块为单位）
+		0x3000 = uImage文件的大小/0x200
+  终极结论：将uImage从第二分区拷贝到内存的0x48000000这个起始地址
+  
+  “\;”：表示执行完前面的命令之后继续让uboot执行后面的命令
+
+   bootm 0x48000000:从内存的0x48000000启动linux内核uImage，一旦启动，uboot生命结束
+  
+   继续在uboot中执行以下命令：
+   setenv bootargs root=/dev/mmcblk0p2 init=/linuxrc console=ttySAC0,115200 maxcpus=1 lcd=wy070ml  tp=gslx680-linux
+   saveenv
+   说明：设置环境变量bootargs的值为：root=/dev/mmcblk0p2 ...
+   root=/dev/mmcblk0p2:告诉linux内核将来要挂接找的根文件系统rootfs在第三分区
+   init=/linuxrc:linux内核一旦找到根文件系统rootfs，执行的第一个进程就是根目录下的linuxrc程序
+	        注意：linuxrc会帮你启动第一号进程:/sbin/init
+   console=ttySAC0,115200:指定将来linux内核打印输出的信息通过第一个串口来输出到上位机上，波特率115200
+			ttySAC0:第一个串口
+			ttySAC1:第二个串口
+			...
+  maxcpus=1:只启动一个CPU核，CPU0核
+  lcd=wy070ml:指定LCD显示屏的型号
+  tp=gslx680-linux:指定触摸屏的型号
+7.测试下位机的linux系统
+   重启下位机，不要中断uboot的倒计时，静静等待者下位机linux系统启动
+   启动完毕，要求输入用户名和密码：
+   用户名：root
+  密码：123456
+  输入完毕，立马进入下位机linux命令行模式，然后可以输入各种linux命令了
+  cd /
+  ls
+  pwd
+  ps
+  此时LCD显示屏会显示一个QT界面
+
+
+   
+
+
+  	   
+  
+   	
+	
+	
+
+
+
+
+	
+
+
+
+
+
+	
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	   
+		  
+
+	
+   

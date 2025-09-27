@@ -1,0 +1,3 @@
+F:/cru/cmake-build-debug/CMakeFiles/crucialEvents.dir
+F:/cru/cmake-build-debug/CMakeFiles/edit_cache.dir
+F:/cru/cmake-build-debug/CMakeFiles/rebuild_cache.dir
